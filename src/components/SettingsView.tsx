@@ -484,6 +484,89 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 }
               />
 
+              <NumberInputField
+                id="cfg-first-cycle-days"
+                label="Duração do 1º ciclo (dias)"
+                unit="dias"
+                hint={`Colheita após ${state.firstCycleDays ?? 150}d (M${Math.ceil((state.firstCycleDays ?? 150) / 30) + 1}) • Realevinagem: Dia ${(state.firstCycleDays ?? 150) + 1}`}
+                value={state.firstCycleDays ?? 150}
+                min={90}
+                max={360}
+                step={30}
+                onChange={(v) => {
+                  const days = Math.max(60, Math.round(v));
+                  setState((prev) => ({
+                    ...prev,
+                    firstCycleDays: days,
+                    firstHarvestMonth: Math.ceil(days / 30) + 1,
+                    dayExactScheduling: true,
+                  }));
+                }}
+              />
+
+              <div className="flex flex-col gap-1">
+                <label className="font-label text-label-md text-light-on-surface">
+                  Ciclos seguintes (dias)
+                </label>
+                <select
+                  value={state.growoutDays ?? state.growoutMonths * 30}
+                  onChange={(e) => {
+                    const days = Math.max(60, parseInt(e.target.value, 10) || 150);
+                    setState((prev) => ({
+                      ...prev,
+                      growoutDays: days,
+                      growoutMonths: Math.max(2, Math.ceil(days / 30)),
+                      dayExactScheduling: true,
+                    }));
+                  }}
+                  className="w-full h-10 px-3 rounded-sm border border-light-outline bg-light-surface-container-lowest text-body-md text-light-on-surface"
+                >
+                  <option value={150}>150 dias (5 × 30d)</option>
+                  <option value={180}>180 dias (6 × 30d)</option>
+                </select>
+                <span className="font-body text-body-xs text-light-on-surface-variant">
+                  2ª despesca do mesmo tanque no Dia{' '}
+                  {(state.firstCycleDays ?? 150) +
+                    1 +
+                    (state.cycleSanitaryPrepMonths > 0
+                      ? state.cycleSanitaryPrepMonths * 30
+                      : 0) +
+                    (state.growoutDays ?? state.growoutMonths * 30)}{' '}
+                  após o início.
+                </span>
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <label className="font-label text-label-md text-light-on-surface">
+                  Realevinagem após despesca
+                </label>
+                <select
+                  value={state.cycleSanitaryPrepMonths}
+                  onChange={(e) =>
+                    setState((prev) => ({
+                      ...prev,
+                      cycleSanitaryPrepMonths: Math.min(
+                        3,
+                        Math.max(0, parseInt(e.target.value, 10) || 0)
+                      ),
+                    }))
+                  }
+                  className="w-full h-10 px-3 rounded-sm border border-light-outline bg-light-surface-container-lowest text-body-md text-light-on-surface"
+                >
+                  <option value={0}>
+                    Dia {(state.firstCycleDays ?? 150) + 1} (1 dia após a despesca)
+                  </option>
+                  <option value={1}>1 mês (30d) de vazio sanitário</option>
+                  <option value={2}>2 meses (60d) de vazio sanitário</option>
+                  <option value={3}>3 meses (90d) de vazio sanitário</option>
+                </select>
+                <span className="font-body text-body-xs text-light-on-surface-variant">
+                  {state.dayExactScheduling
+                    ? 'Modo exato em dias ativo: realevina no Dia +1 (mês seguinte sem sobreposição).'
+                    : 'Modo padrão: realevinagem imediata.'}
+                </span>
+              </div>
+
               <div className="flex flex-col gap-1 sm:col-span-2">
                 <label className="font-label text-label-md text-light-on-surface">
                   Perfil de equipamentos de energia

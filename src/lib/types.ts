@@ -264,6 +264,10 @@ export interface ExpansionState {
   useAgeBasedTankEnergy?: boolean;
   tanksPerPlant?: number;
   energyLoadMode?: 'lean' | 'full';
+  firstHarvestMonth?: number;
+  firstCycleDays?: number;
+  growoutDays?: number;
+  dayExactScheduling?: boolean;
   // Staff / HR parameters (synchronized with exp-salarios, exp-encargos, exp-alim-func)
   staffCount?: number;
   salaryPerEmployee?: number;

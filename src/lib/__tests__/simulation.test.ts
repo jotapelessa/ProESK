@@ -110,7 +110,7 @@ test('6. Não há consumo de ração em tanques não povoados', () => {
 });
 
 test('7. Há consumo real de ração nos Meses 1 a 6 antes da 1ª despesca (Mês 7)', () => {
-  const { rows } = runExpansionSimulation(DEFAULTS_EXPANSION);
+  const { rows } = runExpansionSimulation({ ...DEFAULTS_EXPANSION, firstCycleDays: 180 });
   for (let m = 1; m <= 6; m++) {
     const r = rows.find((x) => x.month === m)!;
     assert.equal(r.harvestKg, 0, `Mês ${m} ainda não tem despesca (1ª colheita no M7)`);
@@ -553,6 +553,7 @@ test('23. Reposição automática gera novos lotes independentes com idade 1, f�
 test('24. Visão A (Competência) vs Visão B (Caixa com prazos de recebimento/pagamento) reconciliam sem erro', () => {
   const { rows } = runExpansionSimulation({
     ...DEFAULTS_EXPANSION,
+    firstCycleDays: 180,
     horizon: 24,
     salesReceiptDelayMonths: 1,
     feedPaymentDelayMonths: 1,
@@ -614,6 +615,7 @@ test('25. Continuidade produtiva após os lotes iniciais garante produção em 7
 test('26. Modo tudo-dentro/tudo-fora com calendário de 72 meses (P, C, D, L, V) e continuidade no M12 (ciclo 5m)', () => {
   const { rows } = runExpansionSimulation({
     ...DEFAULTS_EXPANSION,
+    firstCycleDays: 180,
     horizon: 24,
     restockingMode: 'integral_tank_prep',
     harvestStrategy: 'integral',
@@ -690,6 +692,7 @@ test('28. Aportes mensais de R$ 20.000 iniciam no Mês 1 e ficam separados da re
 test('29. Ciclo de 6 meses (7.500 alevinos, 800g, 95% sobr., FCA 1,40) gera 5.700 kg/tq em M7–M11 e lacunas M12/M18 de 0 kg', () => {
   const { rows } = runExpansionSimulation({
     ...DEFAULTS_EXPANSION,
+    firstCycleDays: 180,
     growoutMonths: 6,
     monthlySurvivalPct: Number((Math.pow(0.95, 1 / 6) * 100).toFixed(4)),
     maxTanks: 10,
@@ -845,7 +848,7 @@ test('34. [Obrigatorio 1] Implantação inicial: 10 tanques T01–T10 com CAPEX=
 });
 
 test('35. [Obrigatorio 2] Integridade histórica de lotes por tanque ao longo dos ciclos (T01–T10)', () => {
-  const { tanksHistory } = runExpansionSimulation(DEFAULTS_EXPANSION);
+  const { tanksHistory } = runExpansionSimulation({ ...DEFAULTS_EXPANSION, firstCycleDays: 180 });
   const t01 = tanksHistory.find((t) => t.tankId === 'T01')!;
   assert.ok(t01.cycles.length >= 12);
   assert.equal(t01.cycles[0].cycleNumber, 1);
@@ -875,6 +878,7 @@ test('36. [Obrigatorio 3] Ciclo pós-repovoamento de 5 meses elimina lacunas em 
 test('37. [Obrigatorio 4] Ciclo pós-repovoamento de 6 meses mantém recorrência M7 -> M13 e lacuna natural no M12', () => {
   const { rows } = runExpansionSimulation({
     ...DEFAULTS_EXPANSION,
+    firstCycleDays: 180,
     growoutMonths: 6,
     monthlySurvivalPct: Number((Math.pow(0.95, 1 / 6) * 100).toFixed(4)),
     maxTanks: 10,
@@ -931,7 +935,7 @@ test('40. [Obrigatorio 7] Restrição de caixa adiando expansão registra deferr
 });
 
 test('41. [Obrigatorio 8] Consumo de ração fca_growth (10g -> 800g, 95% sobr., FCA 1,40) soma exatamente 7.875,00 kg no 1º ciclo', () => {
-  const { rows } = runExpansionSimulation(DEFAULTS_EXPANSION);
+  const { rows } = runExpansionSimulation({ ...DEFAULTS_EXPANSION, firstCycleDays: 180 });
   const m7T01 = rows[6].cohorts.find((c) => c.originTankIds.includes('T01'))!;
   const expectedFeedKg = (5700 - 75) * 1.4; // 7875.00 kg
   assert.ok(
@@ -960,6 +964,7 @@ test('42. [Obrigatorio 9] Motor centralizado de eventos é determinístico e ide
 test('43. [Obrigatorio 10] Receita de despesca é reconhecida estritamente no mês da colheita (+ outras receitas mensais)', () => {
   const { rows } = runExpansionSimulation({
     ...DEFAULTS_EXPANSION,
+    firstCycleDays: 180,
     otherRevenuesMonthly: 1500,
   });
   for (let m = 1; m <= 6; m++) {
@@ -1099,8 +1104,8 @@ test('50. [Integridade] Resultado acumulado == soma dos resultados mensais e tod
     assert.ok(Math.abs(accOp - r.cumulativeOpResult) < 0.05);
   }
   const be = summary.breakEvenMetrics;
-  assert.equal(be.firstPositiveMonthlyOpResultMonth, 7);
-  assert.equal(be.firstPositiveMonthlyCashFlowMonth, 7);
+  assert.equal(be.firstPositiveMonthlyOpResultMonth, 6);
+  assert.equal(be.firstPositiveMonthlyCashFlowMonth, 6);
   assert.ok(be.firstPositiveCumulativeOpResultMonth !== null);
   assert.ok(be.firstPositiveCashBalanceMonth !== null);
   assert.ok(be.firstRevenueCoversOpexMonth !== null);
@@ -1184,17 +1189,16 @@ test('54. [Energia por Idade] Aerador 1,5 kW consome 360/540/810/1.080 kWh por t
     scaleSharedEnergyWithOccupancy: false,
   });
 
-  // M1 (8h) = 360 kWh, M2 (12h) = 540 kWh, M3 (18h) = 810 kWh, M4..M6 (24h) = 1.080 kWh
+  // M1 (8h) = 360 kWh, M2 (12h) = 540 kWh, M3 (18h) = 810 kWh, M4..M5 (24h) = 1.080 kWh
   assert.equal(Math.round(singleTank.rows[0].energyKwh), 360);
   assert.equal(Math.round(singleTank.rows[1].energyKwh), 540);
   assert.equal(Math.round(singleTank.rows[2].energyKwh), 810);
   assert.equal(Math.round(singleTank.rows[3].energyKwh), 1080);
   assert.equal(Math.round(singleTank.rows[4].energyKwh), 1080);
-  assert.equal(Math.round(singleTank.rows[5].energyKwh), 1080);
-  // M7: despesca T01 e repovoamento no dia seguinte -> idade volta para 1 (8h/dia = 360 kWh!)
-  assert.equal(Math.round(singleTank.rows[6].energyKwh), 360);
-  // M8: idade 2 -> 540 kWh
-  assert.equal(Math.round(singleTank.rows[7].energyKwh), 540);
+  // M6 (após 150 dias): despesca T01 e repovoamento no Dia 151 -> idade volta para 1 (8h/dia = 360 kWh!)
+  assert.equal(Math.round(singleTank.rows[5].energyKwh), 360);
+  // M7: idade 2 -> 540 kWh
+  assert.equal(Math.round(singleTank.rows[6].energyKwh), 540);
 });
 
 test('55. [Modelo Enxuto + Multi-Planta] Carga orgânica/idade modula bombas/filtros/UV em 8h no M1 e escala por planta de 25 tanques', () => {
@@ -1225,6 +1229,52 @@ test('55. [Modelo Enxuto + Multi-Planta] Carga orgânica/idade modula bombas/fil
   const p26 = calculateEquipmentEnergy(DEFAULTS_EXPANSION.equipment, 1, 26, 5, 0.82, false, 10, undefined, false, 25);
   assert.equal(p25.items.find((i) => i.id === 'eq-pumps')!.activeQuantity, 2);
   assert.equal(p26.items.find((i) => i.id === 'eq-pumps')!.activeQuantity, 4);
+});
+
+test('56. [Configurações] Mês da 1ª despesca configurável e realevinagem no mesmo mês (1 dia após despesca)', () => {
+  const earlyHarvest = getFinancialProjection({
+    ...DEFAULTS_EXPANSION,
+    horizon: 12,
+    firstHarvestMonth: 6,
+    cycleSanitaryPrepMonths: 0,
+  });
+
+  // M5 ainda sem despesca; M6 já despesca T01-T02 (11.400 kg) e realevina no mesmo mês (15.000 alevinos)
+  assert.equal(earlyHarvest.rows[4].harvestKg, 0);
+  assert.equal(Math.round(earlyHarvest.rows[5].harvestKg), 11400);
+  assert.ok(earlyHarvest.rows[5].grossRevenue > 0);
+  assert.equal(earlyHarvest.rows[5].restockingFingerlings, 15000);
+  // Os lotes de reposição nascem no próprio M6 com idade 1
+  const repM6 = earlyHarvest.rows[5].cohorts.filter(
+    (c) => c.isReplacementBatch && c.stockingMonth === 6
+  );
+  assert.equal(repM6.length, 2);
+  assert.equal(repM6[0].age, 1);
+});
+
+test('57. [Configurações em Dias] 150 dias (5x30) colhe após 150d no M6, realevina no Dia 151 (M6) e 2ª despesca após 301d (M11)', () => {
+  const dayExact = getFinancialProjection({
+    ...DEFAULTS_EXPANSION,
+    horizon: 12,
+    firstCycleDays: 150,
+    growoutDays: 150,
+    cycleSanitaryPrepMonths: 0,
+  });
+
+  // M1..M5 = 150 dias completos de engorda (sem despesca antecipada em M5!)
+  assert.equal(dayExact.rows[4].harvestKg, 0);
+  // Início do M6 (Dia 151, após 150 dias): 1ª despesca de T01-T02 (11.400 kg) e realevinagem no Dia 151
+  assert.equal(Math.round(dayExact.rows[5].harvestKg), 11400);
+  assert.equal(dayExact.rows[5].restockingFingerlings, 15000);
+  const repM6 = dayExact.rows[5].cohorts.filter(
+    (c) => c.isReplacementBatch && c.stockingMonth === 6
+  );
+  assert.equal(repM6.length, 2);
+  assert.equal(repM6[0].age, 1);
+
+  // M11 (após mais 150 dias = Dia 301): 2ª despesca de T01-T02
+  const m11HarvestedT01 = dayExact.rows[10].harvestedTankIds.includes('T01');
+  assert.equal(m11HarvestedT01, true);
 });
 
 

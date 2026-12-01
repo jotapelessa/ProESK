@@ -719,6 +719,8 @@ export const DEFAULTS_EXPANSION: ExpansionState = {
   useAgeBasedTankEnergy: true,
   tanksPerPlant: 25,
   energyLoadMode: 'lean',
+  firstHarvestMonth: 6,
+  firstCycleDays: 150,
   staffCount: 3,
   salaryPerEmployee: 2500,
   payrollTaxPct: 44,
@@ -800,6 +802,10 @@ export function migrateExpansionState(partial: Partial<ExpansionState>): Expansi
     useAgeBasedTankEnergy: partial.useAgeBasedTankEnergy ?? true,
     tanksPerPlant: Math.max(1, partial.tanksPerPlant ?? 25),
     energyLoadMode: partial.energyLoadMode ?? 'lean',
+    firstHarvestMonth: Math.max(3, Math.min(12, Math.round(partial.firstHarvestMonth ?? 6))),
+    firstCycleDays: partial.firstCycleDays !== undefined ? Math.max(60, Math.round(partial.firstCycleDays)) : 150,
+    growoutDays: partial.growoutDays !== undefined ? Math.max(60, Math.round(partial.growoutDays)) : undefined,
+    dayExactScheduling: Boolean(partial.dayExactScheduling),
     simulatedFingerlingPrice: partial.simulatedFingerlingPrice ?? 0.25,
     staffCount: partial.staffCount ?? 3,
     salaryPerEmployee: partial.salaryPerEmployee ?? 2500,
@@ -1350,7 +1356,9 @@ export function runExpansionSimulation(rawState: ExpansionState): {
     state.desiredHarvestWeightG * 1.25,
     800
   );
-  const growoutMonths = Math.max(2, Math.round(state.growoutMonths));
+  const growoutMonths = state.growoutDays
+    ? Math.max(2, Math.ceil(state.growoutDays / 30))
+    : Math.max(2, Math.round(state.growoutMonths));
 
   const effectiveCycleSurvival = state.legacySingleCohortMode
     ? Math.pow(
@@ -1789,7 +1797,7 @@ export function runExpansionSimulation(rawState: ExpansionState): {
             const prepDelay = Math.max(0, state.cycleSanitaryPrepMonths);
 
             if (prepDelay === 0) {
-              // Next-day restocking: starts growth IN THIS SAME MONTH m with active growoutMonths cycle!
+              // Next-day restocking (Day +1): starts growth IN THIS SAME MONTH m (e.g. Day 151 = start of M6)
               for (const tid of c.originTankIds) {
                 spawnTankCohort({
                   tankIds: [tid],
@@ -1952,8 +1960,11 @@ export function runExpansionSimulation(rawState: ExpansionState): {
         });
         initialStockingFingerlings += initialFish;
       } else {
-        // Initial 10 tanks stocked M1..M5 strictly have 6-month first cycle (M7..M11 first harvests)
-        const cohortDuration = m <= 5 ? 6 : growoutMonths;
+        // Initial 10 tanks stocked M1..M5 harvest based on firstCycleDays (e.g. 150d = 5m, 180d = 6m) or firstHarvestMonth
+        const initialCycleDur = state.firstCycleDays
+          ? Math.max(2, Math.ceil(state.firstCycleDays / 30))
+          : Math.max(2, Math.round((state.firstHarvestMonth ?? 7) - 1));
+        const cohortDuration = m <= 5 ? initialCycleDur : growoutMonths;
         for (const tid of tankIds) {
           spawnTankCohort({
             tankIds: [tid],

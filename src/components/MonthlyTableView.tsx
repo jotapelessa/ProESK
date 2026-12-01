@@ -34,29 +34,54 @@ interface ColDef {
   sticky?: boolean;
 }
 
-const ColumnHeader: React.FC<{ col: ColDef }> = ({ col }) => (
-  <th
-    scope="col"
-    title={col.tip}
-    className={`group relative px-1 py-2 font-label text-[10px] xl:text-[11px] leading-tight text-light-on-surface-variant cursor-help select-none ${
-      col.sticky
-        ? 'text-left sticky left-0 bg-light-surface-container-low z-30 border-r border-light-outline-variant'
-        : col.align === 'left'
-          ? 'text-left'
-          : 'text-right'
-    }`}
-  >
-    <span className="inline-flex items-center gap-0.5 border-b border-dotted border-light-outline-variant">
-      {col.label}
-    </span>
-    <span
-      role="tooltip"
-      className="pointer-events-none invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-opacity duration-150 absolute top-full left-1/2 -translate-x-1/2 mt-1 z-40 w-48 p-2 rounded bg-light-on-surface text-light-surface-container-lowest text-[11px] font-body font-normal normal-case text-left shadow-md leading-snug"
-    >
-      {col.tip}
-    </span>
-  </th>
+const PASTEL_COL_PALETTE = [
+  { col: 'bg-slate-50/90', th: 'bg-slate-100' },
+  { col: 'bg-sky-50/70', th: 'bg-sky-100' },
+  { col: 'bg-emerald-50/70', th: 'bg-emerald-100' },
+  { col: 'bg-amber-50/70', th: 'bg-amber-100' },
+  { col: 'bg-violet-50/70', th: 'bg-violet-100' },
+  { col: 'bg-teal-50/70', th: 'bg-teal-100' },
+  { col: 'bg-rose-50/70', th: 'bg-rose-100' },
+  { col: 'bg-indigo-50/70', th: 'bg-indigo-100' },
+];
+
+const TableColGroup: React.FC<{ cols: ColDef[] }> = ({ cols }) => (
+  <colgroup>
+    {cols.map((col, idx) => (
+      <col
+        key={col.label}
+        className={PASTEL_COL_PALETTE[idx % PASTEL_COL_PALETTE.length].col}
+      />
+    ))}
+  </colgroup>
 );
+
+const ColumnHeader: React.FC<{ col: ColDef; index: number }> = ({ col, index }) => {
+  const thBg = PASTEL_COL_PALETTE[index % PASTEL_COL_PALETTE.length].th;
+  return (
+    <th
+      scope="col"
+      title={col.tip}
+      className={`group relative px-1 py-2 font-label text-[10px] xl:text-[11px] leading-tight text-light-on-surface-variant cursor-help select-none ${thBg} ${
+        col.sticky
+          ? 'text-left sticky left-0 z-30 border-r border-light-outline-variant'
+          : col.align === 'left'
+            ? 'text-left'
+            : 'text-right'
+      }`}
+    >
+      <span className="inline-flex items-center gap-0.5 border-b border-dotted border-light-outline-variant">
+        {col.label}
+      </span>
+      <span
+        role="tooltip"
+        className="pointer-events-none invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-opacity duration-150 absolute top-full left-1/2 -translate-x-1/2 mt-1 z-40 w-48 p-2 rounded bg-light-on-surface text-light-surface-container-lowest text-[11px] font-body font-normal normal-case text-left shadow-md leading-snug"
+      >
+        {col.tip}
+      </span>
+    </th>
+  );
+};
 
 const FINANCEIRA_COLS: ColDef[] = [
   { label: 'Mês', tip: 'Mês da simulação (M1 a M72). Clique na linha para inspecionar.', align: 'left', sticky: true },
@@ -553,15 +578,16 @@ export const MonthlyTableView: React.FC<MonthlyTableViewProps> = ({
           );
         })()}
 
-        {/* Full-Space Table — No Vertical Height Clipping */}
-        <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
-          <div className="w-full overflow-x-auto">
+        {/* Sticky-Header Scrollable Table with Pastel Columns */}
+        <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-md flex flex-col">
+          <div className="w-full overflow-auto max-h-[calc(100vh-250px)] min-h-[420px] rounded-md">
             {viewMode === 'financeira' ? (
               <table className="w-full table-auto border-collapse text-left text-[11px] xl:text-xs">
-                <thead className="bg-light-surface-container-low border-b border-light-outline-variant sticky top-0 z-20">
+                <TableColGroup cols={FINANCEIRA_COLS} />
+                <thead className="border-b border-light-outline-variant sticky top-0 z-20 shadow-[0_1px_0_0_rgba(0,0,0,0.06)]">
                   <tr>
-                    {FINANCEIRA_COLS.map((col) => (
-                      <ColumnHeader key={col.label} col={col} />
+                    {FINANCEIRA_COLS.map((col, idx) => (
+                      <ColumnHeader key={col.label} col={col} index={idx} />
                     ))}
                   </tr>
                 </thead>
@@ -767,10 +793,11 @@ export const MonthlyTableView: React.FC<MonthlyTableViewProps> = ({
               </table>
             ) : viewMode === 'operacional' ? (
               <table className="w-full table-auto border-collapse text-left text-[11px] xl:text-xs">
-                <thead className="bg-light-surface-container-low border-b border-light-outline-variant sticky top-0 z-20">
+                <TableColGroup cols={OPERACIONAL_COLS} />
+                <thead className="border-b border-light-outline-variant sticky top-0 z-20 shadow-[0_1px_0_0_rgba(0,0,0,0.06)]">
                   <tr>
-                    {OPERACIONAL_COLS.map((col) => (
-                      <ColumnHeader key={col.label} col={col} />
+                    {OPERACIONAL_COLS.map((col, idx) => (
+                      <ColumnHeader key={col.label} col={col} index={idx} />
                     ))}
                   </tr>
                 </thead>
@@ -944,10 +971,11 @@ export const MonthlyTableView: React.FC<MonthlyTableViewProps> = ({
               </table>
             ) : (
               <table className="w-full table-auto border-collapse text-left text-[11px] xl:text-xs">
-                <thead className="bg-light-surface-container-low border-b border-light-outline-variant sticky top-0 z-20">
+                <TableColGroup cols={AUDITORIA_COLS} />
+                <thead className="border-b border-light-outline-variant sticky top-0 z-20 shadow-[0_1px_0_0_rgba(0,0,0,0.06)]">
                   <tr>
-                    {AUDITORIA_COLS.map((col) => (
-                      <ColumnHeader key={col.label} col={col} />
+                    {AUDITORIA_COLS.map((col, idx) => (
+                      <ColumnHeader key={col.label} col={col} index={idx} />
                     ))}
                   </tr>
                 </thead>
