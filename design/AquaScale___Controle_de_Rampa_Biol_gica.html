@@ -1,0 +1,641 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaScale — Controle de Rampa Biológica</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="15c29398a738ad3c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-profit': '#5D9D8A',
+        'cash-blue': '#28649E',
+        'slate-maturation': '#6B8299',
+        'partial-green': '#8EC4A8',
+        'coral-alert': '#C84B3C',
+        'coral-container': '#FDECE9',
+        'on-coral-container': '#8A261B',
+        'positive-container': '#E6F4EE',
+        'on-positive-container': '#0E5647',
+        'warning-amber': '#B87A14',
+        'warning-container': '#FEF3DC',
+        'on-warning-container': '#7A4F08',
+        'light-primary': '#0E5647',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E6F5E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4C635B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CBE6DB',
+        'light-on-secondary-container': '#1E352E',
+        'light-tertiary': '#753C32',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFD9D2',
+        'light-on-tertiary-container': '#532119',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F8FAF7',
+        'light-surface-dim': '#D8DBD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F1',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E6E9E6',
+        'light-surface-container-highest': '#E1E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DBE5DF',
+        'light-on-surface-variant': '#3F4945',
+        'light-outline': '#555E5A',
+        'light-outline-variant': '#BFC9C4',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1EE',
+        'light-inverse-primary': '#92D3BF',
+        'dark-primary': '#92D3BF',
+        'dark-on-primary': '#00382C',
+        'dark-primary-container': '#2E6F5E',
+        'dark-on-primary-container': '#ADEFDA',
+        'dark-secondary': '#B2CCC2',
+        'dark-on-secondary': '#1E352E',
+        'dark-secondary-container': '#374E46',
+        'dark-on-secondary-container': '#CEE8DE',
+        'dark-tertiary': '#FFB4A7',
+        'dark-on-tertiary': '#532119',
+        'dark-tertiary-container': '#915348',
+        'dark-on-tertiary-container': '#FFD9D2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#363A38',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-surface-variant': '#3F4945',
+        'dark-on-surface-variant': '#BFC9C4',
+        'dark-outline': '#89938E',
+        'dark-outline-variant': '#3F4945',
+        'dark-inverse-surface': '#E1E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#276958',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    input[type="range"] { accent-color: #0E5647; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top App Shell: Brand + Primary Navigation (Parity with Tela 1 & 2) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-screen-2xl mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md py-gutter-md border-b border-light-outline-variant">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_ec</span>
+            </div>
+            <div>
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface leading-tight">
+                Controle de Rampa Biológica
+              </h1>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Gestão de coortes, biomassa, curva zootécnica de ração e segurança operacional (150 m³ • 50 kg/m³).
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded px-gutter-md py-gutter-xs">
+              <label for="in-ref-month" class="font-label text-label-md text-light-on-surface">Mês de referência:</label>
+              <input id="sl-ref-month" type="range" min="1" max="60" step="1" value="12" class="w-28 cursor-pointer">
+              <input id="in-ref-month" type="number" min="1" max="60" step="1" value="12" class="w-16 text-right rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-xs py-gutter-xs text-body-sm tabular-nums">
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation + Projection Horizon -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md py-gutter-sm">
+          <nav aria-label="Módulos AquaScale" class="flex items-center gap-gutter-xs overflow-x-auto">
+            <a href="../simulador-expansao/SimuladorExpansao.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+              <span data-design-text-token="label-md">Simulador de Expansão</span>
+            </a>
+            <a href="../comparativo-cenarios/ComparativoCenarios.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">compare_arrows</span>
+              <span data-design-text-token="label-md">Comparativo de Cenários</span>
+            </a>
+            <a href="../rampa-biologica/RampaBiologica.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-md whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">biotech</span>
+              <span data-design-text-token="label-md">Rampa Biológica</span>
+            </a>
+          </nav>
+
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-md text-light-on-surface-variant">Projeção de demanda:</span>
+            <select id="sel-proj-horizon" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs text-body-sm">
+              <option value="24">24 meses</option>
+              <option value="36" selected>36 meses</option>
+              <option value="60">60 meses</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-screen-2xl w-full mx-auto px-gutter-lg lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- 6 KPI Cards (kg e toneladas) -->
+      <section aria-label="Indicadores biológicos do mês" id="bio-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-gutter-md items-stretch"></section>
+
+      <!-- Curva Biológica vs Alimentação + Alertas Inteligentes -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Curva Zootécnica (Despesca vs Alimentação) -->
+        <section class="lg:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-sm">
+            <div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+                Curva de Maturação: Despesca vs. Consumo Real de Ração
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                Ausência de despesca (Meses 1–4) não significa ausência de alimentação: cada novo lote gera obrigação imediata de ração antes da receita.
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm"><span class="w-3 h-3 rounded-sm bg-light-primary inline-block"></span> Despesca (%)</span>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm"><span class="w-3 h-3 rounded-sm bg-cash-blue inline-block"></span> Consumo ração (%)</span>
+            </div>
+          </div>
+
+          <svg id="ramp-curve-svg" viewBox="0 0 720 190" class="w-full h-auto"></svg>
+        </section>
+
+        <!-- Alertas Inteligentes -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Alertas Inteligentes</h2>
+            <span class="material-symbols-outlined text-coral-alert text-headline-md" aria-hidden="true">notifications_active</span>
+          </div>
+          <div id="smart-alerts" class="flex flex-col gap-gutter-sm"></div>
+        </section>
+      </div>
+
+      <!-- Mapa de Maturação dos Lotes (Cohort Timeline) -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+          <div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Mapa de Maturação dos Lotes</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Timeline horizontal por coorte implantada até o Mês de referência selecionado.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm"><span class="w-3 h-3 rounded-sm bg-slate-maturation inline-block"></span> Crescimento inicial (M1–M4)</span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm"><span class="w-3 h-3 rounded-sm bg-partial-green inline-block"></span> Produção parcial (M5–M6)</span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm"><span class="w-3 h-3 rounded-sm bg-sage-profit inline-block"></span> Regime pleno (M7+)</span>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm"><span class="w-3 h-3 rounded-sm bg-coral-alert inline-block"></span> Risco operacional</span>
+          </div>
+        </div>
+        <div id="cohort-map" class="flex flex-col gap-gutter-sm max-h-72 overflow-y-auto pr-gutter-xs"></div>
+      </section>
+
+      <!-- Demanda de Ração + Estoque de Segurança + Custo de Alimentação -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Gráfico de Demanda de Ração -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="border-b border-light-outline-variant pb-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Demanda de Ração Projetada</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Comparativo entre demanda atual e projeção futura (t/mês).</p>
+          </div>
+          <svg id="feed-demand-svg" viewBox="0 0 360 200" class="w-full h-auto"></svg>
+        </section>
+
+        <!-- Colchão de Reserva de Ração (Estoque de Segurança) -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Colchão de Reserva de Ração</h2>
+            <select id="sel-coverage-days" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm">
+              <option value="15">15 dias</option>
+              <option value="30" selected>30 dias</option>
+              <option value="45">45 dias</option>
+              <option value="60">60 dias</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <label class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface">Estoque disponível (kg)</span>
+              <input id="in-stock-kg" type="number" step="5000" value="35000" class="w-28 text-right rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+            <div id="safety-stock-grid" class="grid grid-cols-2 gap-gutter-sm"></div>
+          </div>
+        </section>
+
+        <!-- Custo de Alimentação -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="border-b border-light-outline-variant pb-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Custo de Alimentação</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Ajuste FCA e preço para recalcular o custeio dos lotes.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Preço ração (R$/kg)</span>
+              <input id="in-bio-feed-price" type="number" step="0.10" value="4.00" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">FCA</span>
+              <input id="in-bio-fca" type="number" step="0.05" value="1.40" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+          </div>
+          <div id="feed-cost-grid" class="grid grid-cols-2 gap-gutter-sm"></div>
+        </section>
+      </div>
+
+      <!-- Tabela de Lotes -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Detalhamento por Lote</h2>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <label class="flex items-center gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Status:</span>
+              <select id="filter-status" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm">
+                <option value="all">Todos</option>
+                <option value="maturation">Crescimento inicial</option>
+                <option value="partial">Produção parcial</option>
+                <option value="full">Regime pleno</option>
+                <option value="risk">Risco operacional</option>
+              </select>
+            </label>
+            <label class="flex items-center gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Idade:</span>
+              <select id="filter-age" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm">
+                <option value="all">Todas</option>
+                <option value="1-4">1 a 4 meses</option>
+                <option value="5-6">5 a 6 meses</option>
+                <option value="7+">7+ meses</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto max-h-80 overflow-y-auto">
+          <table class="w-full border-collapse text-left min-w-[880px]">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant sticky top-0 z-10">
+              <tr>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Lote</th>
+                <th class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant">Implantação</th>
+                <th class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant">Tanques</th>
+                <th class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant">Idade</th>
+                <th class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant">Biomassa est. (kg)</th>
+                <th class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant">Maturação</th>
+                <th class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant">Despesca (kg)</th>
+                <th class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant">Ração (kg)</th>
+                <th class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant">Custo ração (R$)</th>
+              </tr>
+            </thead>
+            <tbody id="lots-tbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const fmtBRL = (v) => 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+    const fmtNum = (v, d = 0) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    function harvestPct(age) {
+      if (age <= 4) return 0;
+      if (age === 5) return 50;
+      if (age === 6) return 80;
+      return 100;
+    }
+
+    function feedPct(age) {
+      if (age === 1) return 25;
+      if (age === 2) return 45;
+      if (age === 3) return 65;
+      if (age === 4) return 85;
+      if (age === 5) return 92;
+      if (age === 6) return 97;
+      return 100;
+    }
+
+    function biomassPct(age) {
+      return Math.min(100, Math.round((age / 7) * 100));
+    }
+
+    // Generate realistic cohorts up to month M matching AquaScale expansion
+    function buildCohortsAt(refMonth) {
+      const cohorts = [{ id: 1, birthMonth: 1, count: 10 }];
+      let total = 10;
+      let nextId = 2;
+      for (let m = 1; m < refMonth; m++) {
+        if (total >= 100) break;
+        const cap = m < 24 ? 1 : (m < 36 ? 2 : (m < 48 ? 3 : 4));
+        // Slight cash constraint simulation in early months (M2-M4)
+        const added = (m >= 2 && m <= 4) ? 0 : Math.min(cap, 100 - total);
+        if (added > 0) {
+          cohorts.push({ id: nextId++, birthMonth: m + 1, count: added });
+          total += added;
+        }
+      }
+      return cohorts;
+    }
+
+    function renderAll() {
+      const refMonth = Math.min(60, Math.max(1, Number(document.getElementById('in-ref-month').value) || 12));
+      const projHorizon = Number(document.getElementById('sel-proj-horizon').value);
+      const covDays = Number(document.getElementById('sel-coverage-days').value);
+      const stockKg = Number(document.getElementById('in-stock-kg').value) || 0;
+      const feedPrice = Number(document.getElementById('in-bio-feed-price').value) || 4.0;
+      const fca = Number(document.getElementById('in-bio-fca').value) || 1.4;
+      const fStatus = document.getElementById('filter-status').value;
+      const fAge = document.getElementById('filter-age').value;
+
+      const cohorts = buildCohortsAt(refMonth);
+      const fullBiomass = 7500;
+      const fullHarvest = 1500;
+      const fullFeed = fullHarvest * fca;
+
+      let matTanks = 0, partTanks = 0, fullTanks = 0;
+      let totalBiomass = 0, totalHarvest = 0, totalFeed = 0;
+
+      const enriched = cohorts.map(c => {
+        const age = refMonth - c.birthMonth + 1;
+        const hPct = harvestPct(age);
+        const fPct = feedPct(age);
+        const bPct = biomassPct(age);
+        const biomass = c.count * fullBiomass * (bPct / 100);
+        const harvest = c.count * fullHarvest * (hPct / 100);
+        const feed = c.count * fullFeed * (fPct / 100);
+        const cost = feed * feedPrice;
+
+        let status = 'full';
+        let statusLabel = 'Regime pleno';
+        let barColor = 'bg-sage-profit';
+        if (age <= 4) { status = 'maturation'; statusLabel = 'Crescimento inicial'; barColor = 'bg-slate-maturation'; matTanks += c.count; }
+        else if (age <= 6) { status = 'partial'; statusLabel = 'Produção parcial'; barColor = 'bg-partial-green'; partTanks += c.count; }
+        else { fullTanks += c.count; }
+
+        totalBiomass += biomass;
+        totalHarvest += harvest;
+        totalFeed += feed;
+
+        return { ...c, age, hPct, fPct, biomass, harvest, feed, cost, status, statusLabel, barColor };
+      });
+
+      // Check operational stock risk on newest/all lots
+      const dailyFeed = totalFeed / 30;
+      const minStockKg = dailyFeed * covDays;
+      const isStockRisk = stockKg < minStockKg;
+      if (isStockRisk && enriched.length > 0) {
+        const newest = enriched[enriched.length - 1];
+        newest.status = 'risk';
+        newest.statusLabel = 'Risco de estoque';
+        newest.barColor = 'bg-coral-alert';
+      }
+
+      // 6 KPI Cards
+      document.getElementById('bio-kpis').innerHTML = [
+        { title: 'Em maturação (M1–M4)', val: `${matTanks}`, unit: 'tanques', sub: `${fmtNum((matTanks / Math.max(1, matTanks + partTanks + fullTanks)) * 100)}% do plantel` },
+        { title: 'Produção parcial (M5–M6)', val: `${partTanks}`, unit: 'tanques', sub: '50% a 80% de despesca' },
+        { title: 'Regime pleno (M7+)', val: `${fullTanks}`, unit: 'tanques', sub: '1.500 kg/mês por tanque' },
+        { title: 'Biomassa estimada', val: `${fmtNum(totalBiomass / 1000, 1)} t`, unit: `${fmtNum(totalBiomass)} kg`, sub: 'Densidade ref. 50 kg/m³' },
+        { title: 'Despesca mensal est.', val: `${fmtNum(totalHarvest / 1000, 1)} t`, unit: `${fmtNum(totalHarvest)} kg`, sub: '20% biomassa em regime' },
+        { title: 'Demanda mensal ração', val: `${fmtNum(totalFeed / 1000, 1)} t`, unit: `${fmtNum(totalFeed)} kg`, sub: `FCA ${fmtNum(fca, 2)} • ${fmtBRL(totalFeed * feedPrice)}` }
+      ].map(k => `
+        <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant">${k.title}</span>
+          <div class="flex items-baseline gap-gutter-xs">
+            <span class="font-headline text-headline-md text-light-on-surface tabular-nums">${k.val}</span>
+            <span class="font-body text-body-sm text-light-outline tabular-nums">${k.unit}</span>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant">${k.sub}</span>
+        </article>
+      `).join('');
+
+      // Ramp Curve SVG (Months 1..7)
+      const ages = [1, 2, 3, 4, 5, 6, 7];
+      let curveSvg = `<line x1="45" y1="20" x2="45" y2="155" stroke="#E1E3E0"/><line x1="45" y1="155" x2="690" y2="155" stroke="#E1E3E0"/>`;
+      [0, 50, 100].forEach(p => {
+        const y = 155 - (p / 100) * 125;
+        curveSvg += `<line x1="45" y1="${y}" x2="690" y2="${y}" stroke="#ECEEEB"/><text x="38" y="${y + 4}" text-anchor="end" font-size="11" fill="#6F7975">${p}%</text>`;
+      });
+      const feedPts = [];
+      ages.forEach((a, i) => {
+        const x = 90 + i * 95;
+        const hp = harvestPct(a);
+        const fp = feedPct(a);
+        const hb = (hp / 100) * 125;
+        curveSvg += `<rect x="${x - 16}" y="${155 - hb}" width="32" height="${Math.max(2, hb)}" rx="3" fill="#0E5647" fill-opacity="0.85" />`;
+        curveSvg += `<text x="${x}" y="${150 - hb}" text-anchor="middle" font-size="10" font-weight="600" fill="#0E5647">${hp}%</text>`;
+        curveSvg += `<text x="${x}" y="175" text-anchor="middle" font-size="11" fill="#3F4945">Mês ${a}${a === 7 ? '+' : ''}</text>`;
+        feedPts.push(`${x},${155 - (fp / 100) * 125}`);
+      });
+      curveSvg += `<polyline fill="none" stroke="#4A89B8" stroke-width="2.5" points="${feedPts.join(' ')}" />`;
+      ages.forEach((a, i) => {
+        const x = 90 + i * 95;
+        const fp = feedPct(a);
+        const fy = 155 - (fp / 100) * 125;
+        curveSvg += `<circle cx="${x}" cy="${fy}" r="4" fill="#4A89B8" /><text x="${x}" y="${fy - 8}" text-anchor="middle" font-size="10" font-weight="600" fill="#4A89B8">${fp}%</text>`;
+      });
+      document.getElementById('ramp-curve-svg').innerHTML = curveSvg;
+
+      // Cohort Map
+      document.getElementById('cohort-map').innerHTML = enriched.map(c => {
+        const widthPct = Math.min(100, Math.max(8, Math.round((c.age / Math.max(7, refMonth)) * 100)));
+        return `
+          <div class="grid grid-cols-12 items-center gap-gutter-sm py-gutter-xs border-b border-light-outline-variant last:border-b-0">
+            <div class="col-span-4 sm:col-span-2 flex flex-col">
+              <span class="font-label text-label-md text-light-on-surface">Lote ${c.id} (${c.count} tq)</span>
+              <span class="font-body text-body-sm text-light-outline">Imp. M${c.birthMonth} • ${c.age}m</span>
+            </div>
+            <div class="col-span-4 sm:col-span-7 bg-light-surface-container-low rounded-full h-3 overflow-hidden relative">
+              <div class="${c.barColor} h-full rounded-full" style="width: ${widthPct}%"></div>
+            </div>
+            <div class="col-span-4 sm:col-span-3 text-right flex flex-col">
+              <span class="font-label text-label-sm text-light-on-surface tabular-nums">${c.hPct}% • ${fmtNum(c.harvest)} kg</span>
+              <span class="font-body text-body-sm text-light-outline">${c.statusLabel}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Feed Demand Projection SVG
+      const projPoints = [];
+      for (let m = 1; m <= projHorizon; m += Math.max(1, Math.floor(projHorizon / 12))) {
+        const cs = buildCohortsAt(m);
+        const fTot = cs.reduce((acc, c) => acc + c.count * fullFeed * (feedPct(m - c.birthMonth + 1) / 100), 0);
+        projPoints.push({ m, tons: fTot / 1000 });
+      }
+      const maxTons = Math.max(...projPoints.map(p => p.tons), 50);
+      let fdSvg = `<line x1="36" y1="15" x2="36" y2="165" stroke="#E1E3E0"/><line x1="36" y1="165" x2="345" y2="165" stroke="#E1E3E0"/>`;
+      const fdPts = projPoints.map((p, i) => {
+        const px = 36 + (i / Math.max(1, projPoints.length - 1)) * 305;
+        const py = 165 - (p.tons / maxTons) * 140;
+        return `${px.toFixed(1)},${py.toFixed(1)}`;
+      }).join(' ');
+      fdSvg += `<polyline fill="none" stroke="#0E5647" stroke-width="2.5" points="${fdPts}" />`;
+      fdSvg += `<text x="36" y="185" font-size="10" fill="#6F7975">M1</text><text x="342" y="185" text-anchor="end" font-size="10" fill="#6F7975">M${projHorizon} (${fmtNum(projPoints[projPoints.length - 1].tons, 0)} t/mês)</text>`;
+      fdSvg += `<text x="32" y="22" text-anchor="end" font-size="10" fill="#6F7975">${fmtNum(maxTons, 0)}t</text>`;
+      document.getElementById('feed-demand-svg').innerHTML = fdSvg;
+
+      // Safety Stock Grid
+      const covActual = dailyFeed > 0 ? Math.floor(stockKg / dailyFeed) : 999;
+      const buyNeed = Math.max(0, minStockKg - stockKg);
+      document.getElementById('safety-stock-grid').innerHTML = [
+        { k: 'Demanda diária', v: `${fmtNum(dailyFeed)} kg/dia` },
+        { k: 'Demanda mensal', v: `${fmtNum(totalFeed)} kg/mês` },
+        { k: 'Dias de cobertura', v: `${covActual} dias`, alert: isStockRisk },
+        { k: 'Estoque mínimo', v: `${fmtNum(minStockKg)} kg` },
+        { k: 'Necessidade compra', v: `${fmtNum(buyNeed)} kg`, alert: buyNeed > 0 },
+        { k: 'Custo reposição', v: fmtBRL(buyNeed * feedPrice), alert: buyNeed > 0 }
+      ].map(item => `
+        <div class="rounded p-gutter-sm border ${item.alert ? 'bg-coral-container border-coral-alert text-on-coral-container' : 'bg-light-surface-container-low border-light-outline-variant text-light-on-surface'}">
+          <div class="font-label text-label-sm opacity-80">${item.k}</div>
+          <div class="font-headline text-title-md tabular-nums">${item.v}</div>
+        </div>
+      `).join('');
+
+      // Feed Cost Grid
+      const totalTanks = matTanks + partTanks + fullTanks;
+      const costPerKgFish = totalHarvest > 0 ? (totalFeed * feedPrice) / totalHarvest : 0;
+      document.getElementById('feed-cost-grid').innerHTML = [
+        { k: 'Custo / kg despescado', v: totalHarvest > 0 ? `R$ ${fmtNum(costPerKgFish, 2)}` : 'Sem despesca' },
+        { k: 'Custo médio / tanque', v: fmtBRL((totalFeed * feedPrice) / Math.max(1, totalTanks)) },
+        { k: 'Custo total dos lotes', v: fmtBRL(totalFeed * feedPrice) },
+        { k: 'Projeção anual ração', v: fmtBRL(totalFeed * feedPrice * 12) }
+      ].map(item => `
+        <div class="rounded p-gutter-sm bg-light-surface-container-low border border-light-outline-variant">
+          <div class="font-label text-label-sm text-light-on-surface-variant">${item.k}</div>
+          <div class="font-headline text-title-md text-light-on-surface tabular-nums">${item.v}</div>
+        </div>
+      `).join('');
+
+      // Smart Alerts
+      const alerts = [];
+      if (isStockRisk) alerts.push({ type: 'err', text: `Risco de insuficiência de estoque: cobertura atual de ${covActual} dias está abaixo da meta de ${covDays} dias. Comprar ${fmtNum(buyNeed)} kg.` });
+      if (matTanks > (partTanks + fullTanks) && matTanks > 0) alerts.push({ type: 'warn', text: `Concentração elevada: ${matTanks} tanques simultaneamente em maturação (M1–M4) consomem ração sem gerar despesca.` });
+      if (totalFeed > 80000) alerts.push({ type: 'warn', text: `Pico de demanda de alimentação (${fmtNum(totalFeed / 1000, 1)} t/mês): avalie contrato de compra programada ou fábrica própria.` });
+      if (alerts.length === 0) alerts.push({ type: 'ok', text: `Operação biológica equilibrada no Mês ${refMonth}: estoque de ração cobre ${covActual} dias de demanda.` });
+
+      document.getElementById('smart-alerts').innerHTML = alerts.map(a => {
+        const cls = a.type === 'ok' ? 'bg-positive-container text-on-positive-container' : (a.type === 'err' ? 'bg-coral-container text-on-coral-container' : 'bg-warning-container text-on-warning-container');
+        const icon = a.type === 'ok' ? 'check_circle' : (a.type === 'err' ? 'error' : 'warning');
+        return `
+          <div class="rounded p-gutter-sm ${cls} flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">${icon}</span>
+            <span class="font-body text-body-sm">${a.text}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Lots Table with filters
+      const filtered = enriched.filter(c => {
+        if (fStatus !== 'all' && c.status !== fStatus) return false;
+        if (fAge === '1-4' && c.age > 4) return false;
+        if (fAge === '5-6' && (c.age < 5 || c.age > 6)) return false;
+        if (fAge === '7+' && c.age < 7) return false;
+        return true;
+      });
+
+      document.getElementById('lots-tbody').innerHTML = filtered.map(c => `
+        <tr class="hover:bg-light-surface-container-low">
+          <td class="px-gutter-md py-gutter-sm font-body text-body-sm font-semibold text-light-on-surface">Lote ${c.id}</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm tabular-nums">Mês ${c.birthMonth}</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm tabular-nums font-semibold">${c.count}</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm tabular-nums">${c.age} m</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm tabular-nums">${fmtNum(c.biomass)}</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm tabular-nums">${c.hPct}% (${c.statusLabel})</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm tabular-nums text-light-primary font-semibold">${fmtNum(c.harvest)}</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm tabular-nums">${fmtNum(c.feed)}</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm tabular-nums font-semibold">${fmtBRL(c.cost)}</td>
+        </tr>
+      `).join('');
+    }
+
+    const slRef = document.getElementById('sl-ref-month');
+    const inRef = document.getElementById('in-ref-month');
+    slRef.addEventListener('input', (e) => { inRef.value = e.target.value; renderAll(); });
+    inRef.addEventListener('input', (e) => { slRef.value = e.target.value; renderAll(); });
+    document.querySelectorAll('select, #in-stock-kg, #in-bio-feed-price, #in-bio-fca').forEach(el => {
+      el.addEventListener('input', renderAll);
+      el.addEventListener('change', renderAll);
+    });
+
+    renderAll();
+  </script>
+
+
+</body></html>

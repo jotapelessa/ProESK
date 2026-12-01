@@ -1,0 +1,777 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaScale — Comparativo de Cenários</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="15c29398a738ad3c===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sage-profit': '#5D9D8A',
+        'cash-blue': '#28649E',
+        'slate-maturation': '#6B8299',
+        'partial-green': '#8EC4A8',
+        'coral-alert': '#C84B3C',
+        'coral-container': '#FDECE9',
+        'on-coral-container': '#8A261B',
+        'positive-container': '#E6F4EE',
+        'on-positive-container': '#0E5647',
+        'warning-amber': '#B87A14',
+        'warning-container': '#FEF3DC',
+        'on-warning-container': '#7A4F08',
+        'light-primary': '#0E5647',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2E6F5E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4C635B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CBE6DB',
+        'light-on-secondary-container': '#1E352E',
+        'light-tertiary': '#753C32',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFD9D2',
+        'light-on-tertiary-container': '#532119',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F8FAF7',
+        'light-surface-dim': '#D8DBD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F1',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E6E9E6',
+        'light-surface-container-highest': '#E1E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DBE5DF',
+        'light-on-surface-variant': '#3F4945',
+        'light-outline': '#555E5A',
+        'light-outline-variant': '#BFC9C4',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1EE',
+        'light-inverse-primary': '#92D3BF',
+        'dark-primary': '#92D3BF',
+        'dark-on-primary': '#00382C',
+        'dark-primary-container': '#2E6F5E',
+        'dark-on-primary-container': '#ADEFDA',
+        'dark-secondary': '#B2CCC2',
+        'dark-on-secondary': '#1E352E',
+        'dark-secondary-container': '#374E46',
+        'dark-on-secondary-container': '#CEE8DE',
+        'dark-tertiary': '#FFB4A7',
+        'dark-on-tertiary': '#532119',
+        'dark-tertiary-container': '#915348',
+        'dark-on-tertiary-container': '#FFD9D2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#363A38',
+        'dark-surface-container-lowest': '#0B0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-surface-variant': '#3F4945',
+        'dark-on-surface-variant': '#BFC9C4',
+        'dark-outline': '#89938E',
+        'dark-outline-variant': '#3F4945',
+        'dark-inverse-surface': '#E1E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#276958',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'panel-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'panel-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'panel-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;family=Red+Hat+Text:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top App Shell: Brand + Primary Navigation (Parity with Tela 1) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-screen-2xl mx-auto px-gutter-lg lg:px-page-margin">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md py-gutter-md border-b border-light-outline-variant">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_ec</span>
+            </div>
+            <div>
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface leading-tight">
+                Comparativo de Cenários
+              </h1>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                Análise de rentabilidade, verticalização e investimentos estratégicos.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm border border-light-outline-variant">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span>
+              Atualizado em 29/11/2026
+            </span>
+
+            <button id="btn-export-comp" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">content_copy</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Exportar Comparativo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation + Scenario/Horizon Selectors -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md py-gutter-sm">
+          <nav aria-label="Módulos AquaScale" class="flex items-center gap-gutter-xs overflow-x-auto">
+            <a href="../simulador-expansao/SimuladorExpansao.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">monitoring</span>
+              <span data-design-text-token="label-md">Simulador de Expansão</span>
+            </a>
+            <a href="../comparativo-cenarios/ComparativoCenarios.html" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-md whitespace-nowrap">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">compare_arrows</span>
+              <span data-design-text-token="label-md">Comparativo de Cenários</span>
+            </a>
+            <a href="../rampa-biologica/RampaBiologica.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-md whitespace-nowrap transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">biotech</span>
+              <span data-design-text-token="label-md">Rampa Biológica</span>
+            </a>
+          </nav>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <label class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Horizonte:</span>
+              <select id="sel-horizon" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+                <option value="24">24 meses</option>
+                <option value="36" selected>36 meses</option>
+                <option value="48">48 meses</option>
+                <option value="60">60 meses</option>
+              </select>
+            </label>
+
+            <label class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Cenário em destaque:</span>
+              <select id="sel-scenario" class="rounded-sm border border-light-outline-variant bg-light-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-sm text-light-on-surface">
+                <option value="base">Cenário 1 — Base</option>
+                <option value="factory">Fábrica Própria</option>
+                <option value="solar">Solar Grid-Tie</option>
+                <option value="both" selected>Fábrica + Solar</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-screen-2xl w-full mx-auto px-gutter-lg lg:px-page-margin py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Toast Feedback -->
+      <div id="comp-feedback" class="hidden rounded border border-light-primary bg-positive-container text-on-positive-container px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-md">
+        <span id="comp-feedback-text" class="font-body text-body-sm"></span>
+        <button type="button" onclick="document.getElementById(&#39;comp-feedback&#39;).classList.add(&#39;hidden&#39;)" class="font-label text-label-sm">Fechar</button>
+      </div>
+
+      <!-- 4 Cards Comparativos -->
+      <section aria-label="Cards comparativos de estratégias" id="scenario-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch"></section>
+
+      <!-- Estratégia de Reinvestimento + Análise Automática -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Simulador de Uso da Reserva -->
+        <section class="lg:col-span-2 bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Estratégia de Reinvestimento</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                A compra só ocorre quando a reserva comporta o CAPEX preservando o capital de giro mínimo.
+              </p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm border border-light-outline-variant">
+              Regra de caixa ativa
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">Reserva mínima de segurança (R$)</span>
+              <input id="in-min-safety" type="number" step="25000" value="350000" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">Gatilho Fábrica (R$ em caixa)</span>
+              <input id="in-trig-factory" type="number" step="50000" value="1000000" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">Gatilho Solar (R$ em caixa)</span>
+              <input id="in-trig-solar" type="number" step="50000" value="1150000" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">Ordem de prioridade</span>
+              <select id="sel-priority" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-sm">
+                <option value="factory-first">1º Fábrica de Ração → 2º Solar</option>
+                <option value="solar-first">1º Solar Grid-Tie → 2º Fábrica</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">Modo de aquisição</span>
+              <select id="sel-acq-mode" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs font-body text-body-sm">
+                <option value="sequential">Sequencial (preserva giro)</option>
+                <option value="simultaneous">Simultânea (quando comportar)</option>
+              </select>
+            </label>
+            <div class="flex flex-col gap-gutter-xs justify-center rounded bg-light-surface-container-low px-gutter-md py-gutter-sm border border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Reserva disponível p/ investimento (M36 Base)</span>
+              <span id="out-avail-reserve" class="font-headline text-headline-sm text-cash-blue tabular-nums">R$ 0</span>
+            </div>
+          </div>
+
+          <!-- Impacto da Compra (6 indicadores) -->
+          <div id="reinvest-summary" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant"></div>
+        </section>
+
+        <!-- Recomendação Financeira (Análise Automática) -->
+        <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Recomendação Financeira</h2>
+            <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">analytics</span>
+          </div>
+          <div id="auto-recommendations" class="flex flex-col gap-gutter-sm"></div>
+        </section>
+      </div>
+
+      <!-- Configuração dos Investimentos (Painel Editável) -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg">
+        <!-- Fábrica de Ração -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Configuração: Fábrica de Ração</h2>
+              <p class="font-body text-body-sm text-light-outline">Campos marcados são estimativas editáveis.</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Estimativa editável</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">CAPEX (R$)</span>
+              <input id="f-capex" type="number" step="10000" value="650000" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Capacidade (kg/mês)</span>
+              <input id="f-capacity" type="number" step="5000" value="120000" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Matéria-prima (R$/kg)</span>
+              <input id="f-raw" type="number" step="0.05" value="2.35" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Industrial (R$/kg)</span>
+              <input id="f-ind" type="number" step="0.05" value="0.30" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Mão de obra (R$/mês)</span>
+              <input id="f-labor" type="number" step="500" value="12000" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Energia (kWh/mês)</span>
+              <input id="f-energy" type="number" step="500" value="8500" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Manutenção (R$/mês)</span>
+              <input id="f-maint" type="number" step="500" value="3500" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+            <div class="flex flex-col gap-gutter-xs justify-center rounded bg-positive-container px-gutter-sm py-gutter-xs">
+              <span class="font-label text-label-sm text-on-positive-container">Economia proj./kg</span>
+              <span id="f-saving-kg" class="font-headline text-title-md text-on-positive-container tabular-nums">R$ 0,00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Energia Solar -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Configuração: Energia Solar Grid-Tie</h2>
+              <p class="font-body text-body-sm text-light-outline">Parâmetros energéticos editáveis para cálculo real de economia.</p>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm">Estimativa editável</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">CAPEX (R$)</span>
+              <input id="s-capex" type="number" step="10000" value="780000" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Potência (kWp)</span>
+              <input id="s-kwp" type="number" step="10" value="220" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Geração (kWh/mês)</span>
+              <input id="s-gen" type="number" step="1000" value="28500" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Consumo RAS (kWh/mês)</span>
+              <input id="s-cons" type="number" step="1000" value="32000" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Tarifa (R$/kWh)</span>
+              <input id="s-tariff" type="number" step="0.05" value="0.82" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Compensação (%)</span>
+              <input id="s-comp" type="number" step="5" min="0" max="100" value="85" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Manutenção (R$/mês)</span>
+              <input id="s-maint" type="number" step="200" value="1400" class="rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+            </label>
+            <div class="flex flex-col gap-gutter-xs justify-center rounded bg-positive-container px-gutter-sm py-gutter-xs">
+              <span class="font-label text-label-sm text-on-positive-container">Economia líq./mês</span>
+              <span id="s-saving-mo" class="font-headline text-title-md text-on-positive-container tabular-nums">R$ 0</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 Gráficos Comparativos -->
+      <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+        <!-- Gráfico A -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Gráfico A — Custo por kg produzido</h3>
+          <p class="font-body text-body-sm text-light-outline">Comparação de custo total por kg (ração + energia).</p>
+          <svg id="chart-a" viewBox="0 0 360 220" class="w-full h-auto"></svg>
+        </div>
+
+        <!-- Gráfico B -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Gráfico B — Fluxo de caixa acumulado</h3>
+          <p class="font-body text-body-sm text-light-outline">Evolução da reserva financeira ao longo do horizonte.</p>
+          <svg id="chart-b" viewBox="0 0 360 220" class="w-full h-auto"></svg>
+        </div>
+
+        <!-- Gráfico C -->
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Gráfico C — Payback dos investimentos</h3>
+          <p class="font-body text-body-sm text-light-outline">Meses necessários para recuperar o CAPEX após implantação.</p>
+          <svg id="chart-c" viewBox="0 0 360 220" class="w-full h-auto"></svg>
+        </div>
+      </section>
+
+      <!-- Tabela Comparativa -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col">
+        <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Tabela Comparativa de Estratégias</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              Distinção explícita entre margem após ração e margem líquida estimada (requer configuração de OPEX administrativo e tributos).
+            </p>
+          </div>
+          <label class="flex items-center gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant">OPEX geral + tributos sobre receita (%):</span>
+            <input id="in-tax-opex" type="number" min="0" max="40" step="1" value="18" class="w-20 text-right rounded-sm border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-gutter-xs text-body-sm tabular-nums">
+          </label>
+        </div>
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+          <table class="w-full border-collapse text-left min-w-[920px]">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th class="px-gutter-md py-gutter-sm font-label text-label-md text-light-on-surface-variant">Cenário</th>
+                <th class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant">CAPEX</th>
+                <th class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant">Ração/kg</th>
+                <th class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant">Custo total/kg</th>
+                <th class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant">Margem líq. est.</th>
+                <th class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant">Receita acum.</th>
+                <th class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant">Fluxo acum.</th>
+                <th class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant">Payback</th>
+                <th class="px-gutter-md py-gutter-sm text-right font-label text-label-md text-light-on-surface-variant">Reserva final</th>
+              </tr>
+            </thead>
+            <tbody id="comp-tbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const fmtBRL = (v) => (v < 0 ? '-' : '') + 'R$ ' + Math.round(Math.abs(v)).toLocaleString('pt-BR');
+    const fmtDec = (v) => v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function getInputs() {
+      return {
+        horizon: Number(document.getElementById('sel-horizon').value),
+        selected: document.getElementById('sel-scenario').value,
+        minSafety: Number(document.getElementById('in-min-safety').value) || 0,
+        trigFactory: Number(document.getElementById('in-trig-factory').value) || 0,
+        trigSolar: Number(document.getElementById('in-trig-solar').value) || 0,
+        priority: document.getElementById('sel-priority').value,
+        acqMode: document.getElementById('sel-acq-mode').value,
+        taxOpexPct: Number(document.getElementById('in-tax-opex').value) || 0,
+        fCapex: Number(document.getElementById('f-capex').value) || 650000,
+        fCapKg: Number(document.getElementById('f-capacity').value) || 120000,
+        fRaw: Number(document.getElementById('f-raw').value) || 2.35,
+        fInd: Number(document.getElementById('f-ind').value) || 0.30,
+        fLabor: Number(document.getElementById('f-labor').value) || 12000,
+        fEnergyKwh: Number(document.getElementById('f-energy').value) || 8500,
+        fMaint: Number(document.getElementById('f-maint').value) || 3500,
+        sCapex: Number(document.getElementById('s-capex').value) || 780000,
+        sGen: Number(document.getElementById('s-gen').value) || 28500,
+        sCons: Number(document.getElementById('s-cons').value) || 32000,
+        sTariff: Number(document.getElementById('s-tariff').value) || 0.82,
+        sComp: Number(document.getElementById('s-comp').value) || 85,
+        sMaint: Number(document.getElementById('s-maint').value) || 1400,
+      };
+    }
+
+    function simulateScenario(type, inp) {
+      // Simplified monthly trajectory aligned with Tela 1 RAS model (10 -> progressive expansion)
+      const fca = 1.40;
+      const fishPrice = 10.80;
+      const commFeedCost = 4.00;
+      const fEnergyCost = inp.fEnergyKwh * inp.sTariff;
+      const factoryFixedMonthly = inp.fLabor + fEnergyCost + inp.fMaint;
+      const solarMonthlyNetSaving = Math.max(0, Math.min(inp.sGen, inp.sCons) * inp.sTariff * (inp.sComp / 100) - inp.sMaint);
+
+      let tanks = 10;
+      let cash = 200000;
+      let totalRev = 0;
+      let totalCashFlow = 0;
+      let factoryMonth = null;
+      let solarMonth = null;
+      let totalFeedKgUsed = 0;
+      let totalFishKgProd = 0;
+      let totalFeedAndEnergyCost = 0;
+      const series = [];
+
+      for (let m = 1; m <= inp.horizon; m++) {
+        // Growth approximation matching Tela 1
+        const cap = m < 24 ? 1 : (m < 36 ? 2 : 3);
+        const fishKg = tanks * 1500 * (m <= 4 ? 0 : m === 5 ? 0.5 : m === 6 ? 0.8 : 1.0);
+        const feedKg = tanks * 1500 * fca * (m <= 4 ? 0.65 : 1.0);
+        const rev = fishKg * fishPrice;
+
+        // Check acquisitions
+        const canBuyFactory = (type === 'factory' || type === 'both') && !factoryMonth;
+        const canBuySolar = (type === 'solar' || type === 'both') && !solarMonth;
+
+        if (type === 'factory' && canBuyFactory && cash >= inp.trigFactory && (cash - inp.fCapex) >= inp.minSafety) {
+          cash -= inp.fCapex;
+          factoryMonth = m;
+        } else if (type === 'solar' && canBuySolar && cash >= inp.trigSolar && (cash - inp.sCapex) >= inp.minSafety) {
+          cash -= inp.sCapex;
+          solarMonth = m;
+        } else if (type === 'both') {
+          if (inp.acqMode === 'simultaneous') {
+            if (canBuyFactory && canBuySolar && cash >= (inp.fCapex + inp.sCapex + inp.minSafety)) {
+              cash -= (inp.fCapex + inp.sCapex);
+              factoryMonth = m;
+              solarMonth = m;
+            }
+          } else {
+            if (inp.priority === 'factory-first') {
+              if (canBuyFactory && cash >= inp.trigFactory && (cash - inp.fCapex) >= inp.minSafety) {
+                cash -= inp.fCapex; factoryMonth = m;
+              } else if (canBuySolar && factoryMonth && cash >= inp.trigSolar && (cash - inp.sCapex) >= inp.minSafety) {
+                cash -= inp.sCapex; solarMonth = m;
+              }
+            } else {
+              if (canBuySolar && cash >= inp.trigSolar && (cash - inp.sCapex) >= inp.minSafety) {
+                cash -= inp.sCapex; solarMonth = m;
+              } else if (canBuyFactory && solarMonth && cash >= inp.trigFactory && (cash - inp.fCapex) >= inp.minSafety) {
+                cash -= inp.fCapex; factoryMonth = m;
+              }
+            }
+          }
+        }
+
+        const ownFeedUnitCost = inp.fRaw + inp.fInd + (factoryFixedMonthly / Math.max(1, feedKg));
+        const feedUnitCost = factoryMonth ? Math.min(commFeedCost, ownFeedUnitCost) : commFeedCost;
+        const feedCost = feedKg * feedUnitCost;
+        const baseEnergyCost = inp.sCons * inp.sTariff;
+        const energyCost = solarMonth ? Math.max(0, baseEnergyCost - solarMonthlyNetSaving) : baseEnergyCost;
+        const otherOpex = rev * (inp.taxOpexPct / 100);
+
+        const netMonth = rev - feedCost - energyCost - otherOpex + 20000;
+        // Tank expansion from remaining cash
+        const availForTanks = Math.max(0, cash + netMonth - inp.minSafety * 0.25);
+        const newTanks = tanks < 100 ? Math.min(cap, 100 - tanks, Math.floor(availForTanks / 20000)) : 0;
+        tanks += newTanks;
+        cash = cash + netMonth - newTanks * 20000;
+
+        totalRev += rev;
+        totalCashFlow += (netMonth - newTanks * 20000);
+        totalFeedKgUsed += feedKg;
+        totalFishKgProd += fishKg;
+        totalFeedAndEnergyCost += (feedCost + energyCost);
+
+        series.push({ month: m, cash });
+      }
+
+      const capex = type === 'base' ? 0 : type === 'factory' ? inp.fCapex : type === 'solar' ? inp.sCapex : (inp.fCapex + inp.sCapex);
+      const avgFeedPerKg = totalFeedKgUsed > 0 ? (factoryMonth ? Math.min(commFeedCost, inp.fRaw + inp.fInd + (factoryFixedMonthly / (totalFeedKgUsed / inp.horizon))) : commFeedCost) : commFeedCost;
+      const costPerKgFish = totalFishKgProd > 0 ? (totalFeedAndEnergyCost / totalFishKgProd) : 0;
+
+      const avgMonthlySavingFactory = factoryMonth ? Math.max(0, (commFeedCost - (inp.fRaw + inp.fInd)) * (totalFeedKgUsed / inp.horizon) - factoryFixedMonthly) : 0;
+      const avgMonthlySaving = (factoryMonth ? avgMonthlySavingFactory : 0) + (solarMonth ? solarMonthlyNetSaving : 0);
+      const paybackMonths = capex > 0 && avgMonthlySaving > 0 ? Math.ceil(capex / avgMonthlySaving) : null;
+      const netMarginPct = inp.taxOpexPct > 0 && totalRev > 0 ? ((totalRev - totalFeedAndEnergyCost - totalRev * (inp.taxOpexPct / 100)) / totalRev) * 100 : null;
+
+      return {
+        type,
+        capex,
+        avgFeedPerKg,
+        costPerKgFish,
+        netMarginPct,
+        totalRev,
+        totalCashFlow,
+        paybackMonths,
+        finalCash: cash,
+        factoryMonth,
+        solarMonth,
+        avgMonthlySaving,
+        series
+      };
+    }
+
+    function renderAll() {
+      const inp = getInputs();
+      const commFeed = 4.00;
+      const fEnergyCost = inp.fEnergyKwh * inp.sTariff;
+      const fUnitEst = inp.fRaw + inp.fInd + ((inp.fLabor + fEnergyCost + inp.fMaint) / 60000);
+      document.getElementById('f-saving-kg').textContent = 'R$ ' + fmtDec(Math.max(0, commFeed - fUnitEst));
+      const sNet = Math.max(0, Math.min(inp.sGen, inp.sCons) * inp.sTariff * (inp.sComp / 100) - inp.sMaint);
+      document.getElementById('s-saving-mo').textContent = fmtBRL(sNet);
+
+      const resBase = simulateScenario('base', inp);
+      const resFac = simulateScenario('factory', inp);
+      const resSol = simulateScenario('solar', inp);
+      const resBoth = simulateScenario('both', inp);
+      const all = [
+        { ...resBase, title: 'CENÁRIO 1 — BASE', sub: 'Operação convencional', color: '#6B8299' },
+        { ...resFac, title: 'FÁBRICA PRÓPRIA', sub: 'Verticalização de ração', color: '#0E5647' },
+        { ...resSol, title: 'SOLAR GRID-TIE', sub: 'Autoprodução energética', color: '#4A89B8' },
+        { ...resBoth, title: 'FÁBRICA + SOLAR', sub: 'Verticalização combinada', color: '#5D9D8A' }
+      ];
+
+      document.getElementById('out-avail-reserve').textContent = fmtBRL(Math.max(0, resBase.finalCash - inp.minSafety));
+
+      // Cards Comparativos
+      const cardsEl = document.getElementById('scenario-cards');
+      cardsEl.innerHTML = all.map(c => {
+        const isSel = c.type === inp.selected;
+        const borderCls = isSel ? 'border-light-primary ring-1 ring-light-primary' : 'border-light-outline-variant';
+        const impl = c.type === 'base' ? 'Mês 1' : (c.type === 'factory' ? (c.factoryMonth ? `Mês ${c.factoryMonth}` : 'Aguardando caixa') : c.type === 'solar' ? (c.solarMonth ? `Mês ${c.solarMonth}` : 'Aguardando caixa') : (c.factoryMonth || c.solarMonth ? `M${c.factoryMonth || '-'} / M${c.solarMonth || '-'}` : 'Aguardando caixa'));
+        return `
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border ${borderCls} rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+              <div>
+                <span class="font-label text-label-sm text-light-primary">${c.title}</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant">${c.sub}</p>
+              </div>
+              <span class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low font-label text-label-sm tabular-nums">${fmtBRL(c.capex)}</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs text-body-sm">
+              <div class="flex justify-between"><span class="text-light-on-surface-variant">Custo/kg peixe:</span><span class="font-semibold tabular-nums">R$ ${fmtDec(c.costPerKgFish)}</span></div>
+              <div class="flex justify-between"><span class="text-light-on-surface-variant">Margem oper.:</span><span class="font-semibold tabular-nums">${c.netMarginPct !== null ? fmtDec(c.netMarginPct) + '%' : 'Configurar OPEX'}</span></div>
+              <div class="flex justify-between"><span class="text-light-on-surface-variant">Economia/mês:</span><span class="font-semibold text-light-primary tabular-nums">${fmtBRL(c.avgMonthlySaving)}</span></div>
+              <div class="flex justify-between"><span class="text-light-on-surface-variant">Implantação:</span><span class="font-semibold">${impl}</span></div>
+              <div class="flex justify-between"><span class="text-light-on-surface-variant">Payback:</span><span class="font-semibold tabular-nums">${c.paybackMonths ? c.paybackMonths + ' meses' : '—'}</span></div>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Caixa final (${inp.horizon}m)</span>
+              <span class="font-headline text-title-md text-cash-blue tabular-nums">${fmtBRL(c.finalCash)}</span>
+            </footer>
+          </article>
+        `;
+      }).join('');
+
+      // Reinvestment summary (for Fábrica + Solar)
+      const firstBuyMonth = resBoth.factoryMonth || resBoth.solarMonth;
+      const beforeCash = firstBuyMonth ? (resBoth.series.find(s => s.month === Math.max(1, firstBuyMonth - 1))?.cash || 0) : resBase.finalCash;
+      const investedVal = (resBoth.factoryMonth ? inp.fCapex : 0) + (resBoth.solarMonth ? inp.sCapex : 0);
+      const afterCash = firstBuyMonth ? (resBoth.series.find(s => s.month === firstBuyMonth)?.cash || 0) : resBase.finalCash;
+      const accSaving = resBoth.avgMonthlySaving * (firstBuyMonth ? Math.max(0, inp.horizon - firstBuyMonth) : 0);
+
+      document.getElementById('reinvest-summary').innerHTML = [
+        { k: 'Reserva antes da compra', v: fmtBRL(beforeCash) },
+        { k: 'Valor investido', v: fmtBRL(investedVal) },
+        { k: 'Reserva após a compra', v: fmtBRL(afterCash) },
+        { k: 'Mês da aquisição', v: firstBuyMonth ? `Mês ${firstBuyMonth}` : 'Não ativado' },
+        { k: 'Impacto no fluxo', v: fmtBRL(resBoth.finalCash - resBase.finalCash) },
+        { k: 'Economia acumulada', v: fmtBRL(accSaving) }
+      ].map(item => `
+        <div class="rounded bg-light-surface-container-low p-gutter-sm border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant">${item.k}</span>
+          <span class="font-headline text-title-md text-light-on-surface tabular-nums">${item.v}</span>
+        </div>
+      `).join('');
+
+      // Auto Recommendations
+      const recs = [];
+      if (!resFac.factoryMonth) recs.push({ type: 'warn', text: `Reserva insuficiente para implantação da Fábrica de Ração no horizonte de ${inp.horizon} meses mantendo ${fmtBRL(inp.minSafety)} de segurança.` });
+      else recs.push({ type: 'ok', text: `Fábrica de Ração financeiramente possível no Mês ${resFac.factoryMonth} (payback em ${resFac.paybackMonths || '—'} meses).` });
+
+      if (resSol.paybackMonths && resSol.solarMonth && (resSol.solarMonth + resSol.paybackMonths > inp.horizon)) {
+        recs.push({ type: 'warn', text: `Energia solar (implantação Mês ${resSol.solarMonth}) ainda não recupera o CAPEX dentro do horizonte de ${inp.horizon} meses.` });
+      }
+      if (inp.acqMode === 'simultaneous' && !resBoth.factoryMonth) {
+        recs.push({ type: 'err', text: `Investimento simultâneo compromete o capital de giro mínimo (${fmtBRL(inp.minSafety)}). Considere modo sequencial.` });
+      }
+      const bestCost = [...all].sort((a, b) => a.costPerKgFish - b.costPerKgFish)[0];
+      recs.push({ type: 'ok', text: `Cenário com melhor custo operacional: ${bestCost.title} (R$ ${fmtDec(bestCost.costPerKgFish)}/kg produzido).` });
+
+      document.getElementById('auto-recommendations').innerHTML = recs.map(r => {
+        const cls = r.type === 'ok' ? 'bg-positive-container text-on-positive-container' : (r.type === 'err' ? 'bg-coral-container text-on-coral-container' : 'bg-warning-container text-on-warning-container');
+        const icon = r.type === 'ok' ? 'check_circle' : (r.type === 'err' ? 'error' : 'warning');
+        return `
+          <div class="rounded p-gutter-sm ${cls} flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">${icon}</span>
+            <span class="font-body text-body-sm">${r.text}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Chart A: Cost per kg
+      const maxCost = Math.max(...all.map(c => c.costPerKgFish), 1);
+      document.getElementById('chart-a').innerHTML = all.map((c, i) => {
+        const x = 35 + i * 82;
+        const h = (c.costPerKgFish / maxCost) * 140;
+        const y = 175 - h;
+        const label = c.type === 'base' ? 'Base' : c.type === 'factory' ? 'Fábrica' : c.type === 'solar' ? 'Solar' : 'Ambos';
+        return `
+          <rect x="${x}" y="${y}" width="46" height="${h}" rx="4" fill="${c.color}" />
+          <text x="${x + 23}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="600" fill="#191C1B" font-family="Instrument Sans">R$ ${fmtDec(c.costPerKgFish)}</text>
+          <text x="${x + 23}" y="196" text-anchor="middle" font-size="11" fill="#6F7975" font-family="Instrument Sans">${label}</text>
+        `;
+      }).join('');
+
+      // Chart B: Cumulative Cash Flow lines
+      const allCashPts = all.flatMap(c => c.series.map(s => s.cash));
+      const minC = Math.min(...allCashPts, 0);
+      const maxC = Math.max(...allCashPts, 100000);
+      const rangeC = maxC - minC || 1;
+      let chartBHtml = `<line x1="42" y1="20" x2="42" y2="180" stroke="#E1E3E0"/><line x1="42" y1="180" x2="345" y2="180" stroke="#E1E3E0"/>`;
+      all.forEach(c => {
+        const pts = c.series.map((s, idx) => {
+          const px = 42 + (idx / Math.max(1, c.series.length - 1)) * 300;
+          const py = 180 - ((s.cash - minC) / rangeC) * 155;
+          return `${px.toFixed(1)},${py.toFixed(1)}`;
+        }).join(' ');
+        chartBHtml += `<polyline fill="none" stroke="${c.color}" stroke-width="2.2" points="${pts}" />`;
+      });
+      chartBHtml += `<text x="42" y="196" font-size="10" fill="#6F7975">M1</text><text x="342" y="196" text-anchor="end" font-size="10" fill="#6F7975">M${inp.horizon}</text>`;
+      document.getElementById('chart-b').innerHTML = chartBHtml;
+
+      // Chart C: Payback horizontal bars
+      const pbItems = all.filter(c => c.type !== 'base');
+      const maxPb = Math.max(...pbItems.map(c => c.paybackMonths || inp.horizon), 36);
+      document.getElementById('chart-c').innerHTML = pbItems.map((c, i) => {
+        const y = 30 + i * 52;
+        const val = c.paybackMonths || inp.horizon;
+        const w = (val / maxPb) * 200;
+        const label = c.type === 'factory' ? 'Fábrica' : c.type === 'solar' ? 'Solar' : 'Combinado';
+        return `
+          <text x="10" y="${y + 16}" font-size="11" font-weight="600" fill="#191C1B" font-family="Instrument Sans">${label}</text>
+          <rect x="85" y="${y}" width="${w}" height="24" rx="4" fill="${c.color}" />
+          <text x="${92 + w}" y="${y + 16}" font-size="11" fill="#3F4945" font-family="Instrument Sans">${c.paybackMonths ? c.paybackMonths + ' m' : 'N/A'}</text>
+        `;
+      }).join('');
+
+      // Comparative Table
+      document.getElementById('comp-tbody').innerHTML = all.map(c => `
+        <tr class="hover:bg-light-surface-container-low">
+          <td class="px-gutter-md py-gutter-sm font-body text-body-sm font-semibold text-light-on-surface">${c.title}</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm tabular-nums">${fmtBRL(c.capex)}</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm tabular-nums">R$ ${fmtDec(c.avgFeedPerKg)}</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm tabular-nums font-semibold">R$ ${fmtDec(c.costPerKgFish)}</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm tabular-nums">${c.netMarginPct !== null ? fmtDec(c.netMarginPct) + '%' : 'Configurar OPEX'}</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm tabular-nums">${fmtBRL(c.totalRev)}</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm tabular-nums text-light-primary font-semibold">${fmtBRL(c.totalCashFlow)}</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm tabular-nums">${c.paybackMonths ? c.paybackMonths + ' m' : '—'}</td>
+          <td class="px-gutter-md py-gutter-sm text-right font-body text-body-sm tabular-nums font-semibold text-cash-blue">${fmtBRL(c.finalCash)}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.querySelectorAll('input, select').forEach(el => {
+      el.addEventListener('input', renderAll);
+      el.addEventListener('change', renderAll);
+    });
+
+    document.getElementById('btn-export-comp').addEventListener('click', () => {
+      const banner = document.getElementById('comp-feedback');
+      document.getElementById('comp-feedback-text').textContent = 'Resumo comparativo dos 4 cenários copiado para a área de transferência.';
+      banner.classList.remove('hidden');
+    });
+
+    renderAll();
+  </script>
+
+
+</body></html>
